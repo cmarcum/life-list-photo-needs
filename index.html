@@ -109,6 +109,7 @@
       <option value="date">Most recently listed</option>
     </select>
     <label><input type="checkbox" id="countable"> Countable species only</label>
+    <label><input type="checkbox" id="domestic" checked> Count domestic-type photos</label>
     <button id="download">Download CSV</button>
   </div>
   <div class="scroll"><table>
@@ -180,12 +181,18 @@ function parseCSV(text) {
   return { head, data: rows.filter(r => r.length > 1).map(r => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""]))) };
 }
 
-// Species key: genus + species, so subspecies and groups roll up.
-// Spuhs, slashes and hybrids return null.
+// Species key: genus + species, so subspecies and groups roll up, including
+// subspecies slashes such as "Acanthis flammea flammea/rostrata".
+// Spuhs, species-level slashes ("Aythya marila/affinis") and hybrids return null.
 function speciesKey(name) {
-  if (/ sp\.| x |\//.test(name)) return null;
-  const m = name.match(/^[A-Z][a-z-]+ [a-z-]+/);
-  return m ? m[0] : null;
+  const m = name.match(/^([A-Z][a-z-]+ [a-z-]+)(?= |$)(?! x )/);
+  return m ? m[1] : null;
+}
+
+// Common name without the subspecies note: "Redpoll (Common)" becomes "Redpoll".
+// Used as a second match in case the two exports use different scientific names.
+function commonKey(name) {
+  return name.replace(/ \([^)]*\)/g, "").trim().toLowerCase();
 }
 
 async function load(input, required) {
@@ -210,22 +217,27 @@ async function onFile(e) {
 
 function render(e) {
   if (!life || !photos) return;
-  const have = new Set(); // unique species, however many photos each has
+  const haveSci = new Set(), haveName = new Set(); // unique, however many photos each has
   let photoCount = 0;
   for (const r of photos) {
     if (r.Format !== "Photo") continue;
     photoCount++;
-    // Domestic birds do not count as their wild species, except Feral Pigeon
-    if (r["Taxon Category"] === "Domestic" && !r["Scientific Name"].includes("Feral Pigeon")) continue;
+    // eBird may list "Muscovy Duck" on the life list but "Muscovy Duck (Domestic type)" on the photo.
+    // Feral Pigeon photos always count.
+    if (!$("domestic").checked && r["Taxon Category"] === "Domestic" && !r["Scientific Name"].includes("Feral Pigeon")) continue;
     const k = speciesKey(r["Scientific Name"]);
-    if (k) have.add(k);
+    if (!k) continue;
+    haveSci.add(k);
+    haveName.add(commonKey(r["Common Name"] ?? ""));
   }
   const species = new Map();
   for (const r of life) {
     const k = r.Category === "species" && speciesKey(r["Scientific Name"]);
     if (k && !($("countable").checked && r.Countable === "0")) species.set(k, r);
   }
-  const missing = [...species].filter(([k]) => !have.has(k)).map(([, r]) => r);
+  const missing = [...species]
+    .filter(([k, r]) => !haveSci.has(k) && !haveName.has(commonKey(r["Common Name"])))
+    .map(([, r]) => r);
   // Pick new featured birds when the underlying list changes, not while filtering or sorting
   const changed = missing.length !== needed.length || missing.some((r, i) => r !== needed[i]);
   needed = [...missing];
@@ -241,7 +253,7 @@ function render(e) {
   $("total").textContent = species.size;
   $("done").textContent = species.size - missing.length;
   $("need").textContent = missing.length;
-  $("summary").textContent = `Read ${photoCount} photos covering ${have.size} unique species. Showing ${shown.length} of ${missing.length} species that need a photo.`;
+  $("summary").textContent = `Read ${photoCount} photos covering ${haveSci.size} unique species. Showing ${shown.length} of ${missing.length} species that need a photo.`;
   $("rows").replaceChildren(...shown.map(r => {
     const tr = document.createElement("tr");
     for (const c of ["Common Name", "Scientific Name", "Date", "Location", "S/P"]) tr.insertCell().textContent = r[c] ?? "";
@@ -263,7 +275,7 @@ function download() {
 }
 
 $("life").onchange = $("media").onchange = onFile;
-$("q").oninput = $("sort").onchange = $("countable").onchange = $("art").onchange = render;
+$("q").oninput = $("sort").onchange = $("countable").onchange = $("domestic").onchange = $("art").onchange = render;
 $("shuffle").onclick = shuffle;
 $("download").onclick = download;
 </script>
