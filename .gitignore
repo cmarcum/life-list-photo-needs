@@ -1,0 +1,5 @@
+# Never commit eBird exports: they hold locations and dates
+*.csv
+.env
+.wrangler/
+dist/

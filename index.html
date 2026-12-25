@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Blocks all data requests. The only outside requests allowed are sticker images. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noai, noimageai">
+<title>Life List Photo Needs</title>
+<style>
+  :root{color-scheme:light dark;--bg:#f7f6f1;--card:#fff;--ink:#23302b;--muted:#5d6b64;--accent:#2f5d50;--on-accent:#fff;--line:#dedcd2;--stripe:#f2f1ea;--error:#a63a2b}
+  @media (prefers-color-scheme:dark){:root{--bg:#141a18;--card:#1c2421;--ink:#e6ebe8;--muted:#9daca4;--accent:#8fc2ae;--on-accent:#10201a;--line:#2f3b36;--stripe:#212b27;--error:#f09a8c}}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);margin:0;line-height:1.55}
+  header{border-bottom:4px solid var(--accent);background:var(--card);padding:2rem 1rem 1.5rem}
+  header>div{max-width:60rem;margin:0 auto}
+  main{max-width:62rem;margin:0 auto}
+  main{padding:1.5rem 1rem 3rem}
+  h1{font-family:Georgia,"Times New Roman",serif;color:var(--accent);margin:0 0 .25rem;font-size:clamp(1.7rem,5vw,2.3rem)}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:1.15rem;margin:0 0 .5rem}
+  p{margin:.25rem 0}
+  a{color:var(--accent)}
+  .muted{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem;margin:1rem 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.25rem}
+  .card ol{padding-left:1.2rem;margin:.5rem 0 1rem}
+  .card li{margin:.25rem 0}
+  .card label{display:block;font-weight:600;margin-bottom:.35rem}
+  input,select,button{font:inherit;color:inherit}
+  input[type=file]{max-width:100%}
+  input[type=search],select{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.4rem .6rem}
+  button,input[type=file]::file-selector-button{background:var(--accent);color:var(--on-accent);border:0;border-radius:6px;padding:.4rem .9rem;cursor:pointer;font:inherit;margin-right:.6rem}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.5rem 0 .5rem;text-align:center}
+  .stats .card{padding:.75rem .5rem}
+  .stats strong{display:block;font-family:Georgia,serif;font-size:2rem;color:var(--accent)}
+  .controls{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin:1rem 0}
+  .scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+  table{border-collapse:collapse;width:100%;font-size:.95rem}
+  th,td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;border-bottom:2px solid var(--accent)}
+  tbody tr:nth-child(even){background:var(--stripe)}
+  tbody tr:last-child td{border-bottom:0}
+  td:nth-child(2){font-style:italic;color:var(--muted)}
+  .notice{border-left:4px solid var(--accent);font-size:.92rem;margin:1rem 0}
+  .hunt-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.5rem}
+  .hunt{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:.75rem;margin:.5rem 0}
+  .hunt figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.75rem;text-align:center;font-size:.9rem}
+  .hunt .art{height:7.5rem;display:flex;align-items:center;justify-content:center;margin-bottom:.4rem}
+  .hunt img{max-width:100%;max-height:100%}
+  .thumb{display:inline-block;width:3.25rem;height:3.25rem;object-fit:contain;vertical-align:middle;margin-right:.6rem}
+  td:first-child{min-width:14rem}
+  footer{margin-top:2.5rem;border-top:1px solid var(--line);padding-top:1rem;font-size:.85rem;color:var(--muted)}
+  #error{color:var(--error);font-weight:600}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Life List Photo Needs</h1>
+<p class="muted">See which birds on your eBird life list you still need to photograph. Your files are read in your browser and are never uploaded.</p>
+</div></header>
+<main>
+<p>You need two CSV files from eBird. It's easiest to do this on a computer, so start by <a href="https://ebird.org/home" target="_blank" rel="noopener">logging into eBird</a>.</p>
+<aside class="card notice" aria-label="Privacy">
+  <b>Privacy.</b> Your CSV files are processed on your own device. This site does not send them to a server or keep them, and they are gone from the page when you close or reload it. Privacy is still <b>not guaranteed</b>. The web host (such as <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare</a>) can log your visit, including your IP address. If stickers are on, <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub</a> receives image requests that reveal species on your results. Browser extensions or other software on your device may be able to read what you open.
+  <label style="display:block;margin-top:.5rem"><input type="checkbox" id="art" checked> Show bird stickers</label>
+</aside>
+<div class="grid">
+  <section class="card">
+    <h2>1. Your life list</h2>
+    <ol>
+      <li>Click <b>My eBird</b>.</li>
+      <li>Click <b>Species observed</b> to open your <a href="https://ebird.org/lifelist?time=life&amp;r=world" target="_blank" rel="noopener">world life list</a>.</li>
+      <li>Click <b>Download (CSV)</b>.</li>
+    </ol>
+    <label for="life">Choose your life list CSV</label>
+    <input type="file" id="life" accept=".csv">
+  </section>
+  <section class="card">
+    <h2>2. Your photos</h2>
+    <ol>
+      <li>Click <b>My eBird</b>.</li>
+      <li>Click <b>Species with photos</b> to open your <a href="https://media.ebird.org/catalog" target="_blank" rel="noopener">media catalog</a>.</li>
+      <li>Click <b>Export</b>.</li>
+    </ol>
+    <label for="media">Choose your media CSV</label>
+    <input type="file" id="media" accept=".csv">
+  </section>
+</div>
+<p id="error" role="alert"></p>
+<div id="results" hidden>
+  <div class="stats">
+    <div class="card"><strong id="total"></strong>species on your list</div>
+    <div class="card"><strong id="done"></strong>photographed</div>
+    <div class="card"><strong id="need"></strong>photos needed</div>
+  </div>
+  <p id="summary" class="muted"></p>
+  <section id="huntbox">
+    <div class="hunt-head"><h2>Go find these</h2><button id="shuffle">Show others</button></div>
+    <div class="hunt" id="hunt"></div>
+    <p class="muted"><small>Stickers by <a href="https://github.com/alchaincyf/huashu-bird-sticker" target="_blank" rel="noopener">Huashu (alchaincyf)</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></small></p>
+  </section>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Filter by name or place" aria-label="Filter by name or place">
+    <select id="sort" aria-label="Sort order">
+      <option value="taxon">Taxonomic order</option>
+      <option value="name">Name</option>
+      <option value="date">Most recently listed</option>
+    </select>
+    <label><input type="checkbox" id="countable"> Countable species only</label>
+    <button id="download">Download CSV</button>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>Common name</th><th>Scientific name</th><th>Date</th><th>Location</th><th>Region</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+</div>
+<footer>
+  <p>Stickers: <a href="https://github.com/alchaincyf/huashu-bird-sticker" target="_blank" rel="noopener">huashu-bird-sticker</a> by Huashu, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Site code: <a href="LICENSE">MIT License</a>. Not affiliated with eBird or the Cornell Lab of Ornithology.</p>
+  <p>AI agents and crawlers may not use this site. See <a href="AGENTS.md">AGENTS.md</a>.</p>
+</footer>
+</main>
+<script src="stickers.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+let life = null, photos = null, shown = [], needed = [], picks = [];
+
+// Sticker lookup: scientific name first, then English name
+const STICKER_BASE = "https://raw.githubusercontent.com/alchaincyf/huashu-bird-sticker/a425bee367d725fca97bf81b0dd25856dc1774cb/stickers/";
+const stickerDir = new Map(Object.entries(window.STICKER_INDEX?.dirs ?? {}).flatMap(([dir, list]) => list.map(n => [n, dir])));
+function sticker(r, className) {
+  if (!$("art").checked) return null;
+  let sci = speciesKey(r["Scientific Name"]);
+  if (!stickerDir.has(sci)) sci = window.STICKER_INDEX?.names[r["Common Name"].toLowerCase().replace(/grey/g, "gray").replace(/[^a-z]/g, "")];
+  if (!stickerDir.has(sci)) return null;
+  const img = document.createElement("img");
+  img.loading = "lazy"; img.alt = ""; if (className) img.className = className;
+  img.onerror = () => img.remove();
+  img.src = `${STICKER_BASE}${stickerDir.get(sci)}/${sci.replace(" ", "_")}.webp`;
+  return img;
+}
+
+function shuffle() {
+  picks = needed.filter(r => r.Countable !== "0").map(r => [Math.random(), r]).sort((a, b) => a[0] - b[0]).slice(0, 6).map(x => x[1]);
+  drawHunt();
+}
+
+function drawHunt() {
+  $("huntbox").hidden = !$("art").checked || !picks.length;
+  $("hunt").replaceChildren(...($("art").checked ? picks : []).map(r => {
+    const fig = document.createElement("figure"), art = document.createElement("div"), cap = document.createElement("figcaption");
+    art.className = "art";
+    const img = sticker(r); if (img) art.append(img);
+    cap.textContent = r["Common Name"];
+    fig.append(art, cap);
+    return fig;
+  }));
+}
+
+// CSV parser that handles quoted commas, doubled quotes and line breaks
+function parseCSV(text) {
+  const rows = []; let row = [], field = "", quoted = false;
+  text = text.replace(/^\uFEFF/, "");
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"' && text[i+1] === '"') { field += '"'; i++; }
+      else if (c === '"') quoted = false;
+      else field += c;
+    } else if (c === '"') quoted = true;
+    else if (c === ",") { row.push(field); field = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i+1] === "\n") i++;
+      row.push(field); rows.push(row); row = []; field = "";
+    } else field += c;
+  }
+  if (field || row.length) { row.push(field); rows.push(row); }
+  const head = rows.shift() || [];
+  return { head, data: rows.filter(r => r.length > 1).map(r => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""]))) };
+}
+
+// Species key: genus + species, so subspecies and groups roll up.
+// Spuhs, slashes and hybrids return null.
+function speciesKey(name) {
+  if (/ sp\.| x |\//.test(name)) return null;
+  const m = name.match(/^[A-Z][a-z-]+ [a-z-]+/);
+  return m ? m[0] : null;
+}
+
+async function load(input, required) {
+  const { head, data } = parseCSV(await input.files[0].text());
+  const missing = required.filter(c => !head.includes(c));
+  if (missing.length) throw new Error(`${input.files[0].name} is missing columns: ${missing.join(", ")}. Check that each file is in the right box.`);
+  return data;
+}
+
+async function onFile(e) {
+  $("error").textContent = "";
+  const isLife = e.target.id === "life";
+  if (isLife) life = null; else photos = null;
+  $("results").hidden = true;
+  if (!e.target.files.length) return;
+  try {
+    if (isLife) life = await load(e.target, ["Common Name", "Scientific Name", "Category"]);
+    else photos = await load(e.target, ["Format", "Scientific Name", "Taxon Category"]);
+    render();
+  } catch (err) { $("error").textContent = err.message; }
+}
+
+function render(e) {
+  if (!life || !photos) return;
+  const have = new Set(); // unique species, however many photos each has
+  let photoCount = 0;
+  for (const r of photos) {
+    if (r.Format !== "Photo") continue;
+    photoCount++;
+    // Domestic birds do not count as their wild species, except Feral Pigeon
+    if (r["Taxon Category"] === "Domestic" && !r["Scientific Name"].includes("Feral Pigeon")) continue;
+    const k = speciesKey(r["Scientific Name"]);
+    if (k) have.add(k);
+  }
+  const species = new Map();
+  for (const r of life) {
+    const k = r.Category === "species" && speciesKey(r["Scientific Name"]);
+    if (k && !($("countable").checked && r.Countable === "0")) species.set(k, r);
+  }
+  const missing = [...species].filter(([k]) => !have.has(k)).map(([, r]) => r);
+  // Pick new featured birds when the underlying list changes, not while filtering or sorting
+  const changed = missing.length !== needed.length || missing.some((r, i) => r !== needed[i]);
+  needed = [...missing];
+  if (changed) shuffle(); else if (e?.target === $("art")) drawHunt();
+  const q = $("q").value.toLowerCase();
+  shown = missing.filter(r => [r["Common Name"], r["Scientific Name"], r.Location, r["S/P"]].join(" ").toLowerCase().includes(q));
+  const by = {
+    taxon: (a, b) => a["Taxon Order"] - b["Taxon Order"],
+    name: (a, b) => a["Common Name"].localeCompare(b["Common Name"]),
+    date: (a, b) => (Date.parse(b.Date) || 0) - (Date.parse(a.Date) || 0)
+  }[$("sort").value];
+  shown.sort(by);
+  $("total").textContent = species.size;
+  $("done").textContent = species.size - missing.length;
+  $("need").textContent = missing.length;
+  $("summary").textContent = `Read ${photoCount} photos covering ${have.size} unique species. Showing ${shown.length} of ${missing.length} species that need a photo.`;
+  $("rows").replaceChildren(...shown.map(r => {
+    const tr = document.createElement("tr");
+    for (const c of ["Common Name", "Scientific Name", "Date", "Location", "S/P"]) tr.insertCell().textContent = r[c] ?? "";
+    const img = sticker(r, "thumb"); if (img) tr.cells[0].prepend(img);
+    return tr;
+  }));
+  $("results").hidden = false;
+}
+
+function download() {
+  const cols = ["Common Name", "Scientific Name", "Date", "Location", "S/P"];
+  const cell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const csv = [cols, ...shown.map(r => cols.map(c => r[c]))].map(r => r.map(cell).join(",")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv" }));
+  a.download = "life_list_photo_needs.csv";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+$("life").onchange = $("media").onchange = onFile;
+$("q").oninput = $("sort").onchange = $("countable").onchange = $("art").onchange = render;
+$("shuffle").onclick = shuffle;
+$("download").onclick = download;
+</script>
+</body>
+</html>
