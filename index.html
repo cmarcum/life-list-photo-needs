@@ -53,12 +53,43 @@
   td:first-child{min-width:14rem}
   footer{margin-top:2.5rem;border-top:1px solid var(--line);padding-top:1rem;font-size:.85rem;color:var(--muted)}
   #error{color:var(--error);font-weight:600}
+  .head{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+  .head>div{flex:1 1 20rem}
+  .art-head{width:min(100%,20rem);height:auto}
 </style>
 </head>
 <body>
-<header><div>
+<header><div class="head">
+<div>
 <h1>Life List Photo Needs</h1>
 <p class="muted">See which birds on your eBird life list you still need to photograph. Your files are read in your browser and are never uploaded.</p>
+</div>
+<svg class="art-head" viewBox="0 0 320 224" aria-hidden="true">
+<rect width="320" height="224" rx="16" fill="#1f2a26"/>
+<clipPath id="vf"><rect x="10" y="10" width="300" height="180" rx="6"/></clipPath>
+<g clip-path="url(#vf)">
+<rect x="10" y="10" width="300" height="180" fill="#dfe8df"/>
+<g fill="#a9c2ae" opacity=".65"><circle cx="48" cy="52" r="34"/><circle cx="92" cy="160" r="24"/><circle cx="268" cy="62" r="42"/><circle cx="290" cy="150" r="26"/></g>
+<path d="M0 166 Q90 148 170 158 T330 140" fill="none" stroke="#7d6148" stroke-width="9" stroke-linecap="round"/>
+<path d="M232 152 Q250 132 270 128" fill="none" stroke="#7d6148" stroke-width="4" stroke-linecap="round"/>
+<path d="M270 128q10-18 28-12q-8 18-28 12Z" fill="#5f8a6f"/>
+<path d="M126 122 L70 166 L82 174 L142 142Z" fill="#8c2f24"/>
+<path d="M150 154 L147 168 M172 153 L175 166" stroke="#5a4634" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M162 66 C196 62 208 88 204 114 C200 145 176 158 154 155 C130 152 114 138 118 120 C122 96 140 92 150 82Z" fill="#c0473a"/>
+<path d="M156 76 L150 34 Q176 46 196 66Z" fill="#c0473a"/>
+<path d="M124 116 Q152 94 180 116 Q160 142 108 152Z" fill="#9c382c"/>
+<path d="M183 76 Q204 72 206 90 Q204 108 188 106 Q178 94 183 76Z" fill="#26201e"/>
+<path d="M198 80 L228 92 L199 101Z" fill="#e0913a"/>
+<circle cx="188" cy="82" r="4.5" fill="#14100f"/><circle cx="189.5" cy="80.5" r="1.4" fill="#fff"/>
+<g stroke="#fff" stroke-width="1" opacity=".6"><path d="M110 10V190M210 10V190M10 70H310M10 130H310"/></g>
+</g>
+<g fill="none" stroke="#1f2a26" stroke-width="3"><path d="M24 44V24H44M276 24H296V44M296 156V176H276M44 176H24V156"/></g>
+<g fill="none" stroke="#f0a830" stroke-width="2.5"><path d="M172 74V66H180M196 66H204V74M204 90V98H196M180 98H172V90"/></g>
+<g fill="#e8efe9" font-family="ui-monospace,Menlo,monospace" font-size="12"><text x="18" y="211">1/2000</text><text x="84" y="211">F5.6</text><text x="134" y="211">ISO 800</text></g>
+<circle cx="216" cy="207" r="4" fill="#5fc27e"/>
+<g fill="none" stroke="#e8efe9" stroke-width="1.5"><rect x="272" y="201" width="26" height="12" rx="2"/><path d="M300 204v6"/></g>
+<path d="M275 204h5v6h-5zM282 204h5v6h-5zM289 204h5v6h-5z" fill="#e8efe9"/>
+</svg>
 </div></header>
 <main>
 <p>You need two CSV files from eBird. It's easiest to do this on a computer, so start by <a href="https://ebird.org/home" target="_blank" rel="noopener">logging into eBird</a>.</p>
