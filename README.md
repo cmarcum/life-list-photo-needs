@@ -4,19 +4,12 @@ Shows which species on your eBird life list you have not photographed yet. Every
 
 ## Use it
 
+First, navigate to the live site on cloudflare here: [https://life-list-photo-needs.pages.dev](https://life-list-photo-needs.pages.dev). Then, follow these steps:
+
 1. Log into eBird on a computer.
 2. Life list: **My eBird**, then **Species observed** ([world life list](https://ebird.org/lifelist?time=life&r=world)), then **Download (CSV)**.
 3. Photos: **My eBird**, then **Species with photos** ([media catalog](https://media.ebird.org/catalog)), then **Export**.
 4. Choose both files on the page.
-
-## Deploy
-
-Pushes to `main` deploy to Cloudflare Pages through `.github/workflows/deploy.yml`. Add two repository secrets under Settings, Secrets and variables, Actions:
-
-- `CLOUDFLARE_API_TOKEN`: a token with the Account, Cloudflare Pages, Edit permission
-- `CLOUDFLARE_ACCOUNT_ID`: your Cloudflare account ID
-
-See [Cloudflare's guide](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/).
 
 ## License
 
